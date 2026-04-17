@@ -7,3 +7,7 @@ export interface Post {
   createdDate: string;
   category: Category;
 }
+
+export type CreatePostRequest = Omit<Post, 'id' | 'createdDate' | 'category'> & {
+  categoryId: string;
+};

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Post } from '../data/post';
+import { Post, CreatePostRequest } from '../data/post';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -17,6 +17,12 @@ export class PostService {
   getPosts(): Observable<Post[]> {
     return this.http.get<Post[]>(this.apiUrl).pipe(
       catchError(this.handleError<Post[]>('getPosts', []))
+    );
+  }
+
+  createPost(request: CreatePostRequest): Observable<Post> {
+    return this.http.post<Post>(this.apiUrl, request).pipe(
+      catchError(this.handleError<Post>('createPost'))
     );
   }
 
